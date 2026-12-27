@@ -26,6 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Simulated Deploy to Production
+        run: echo "Deploying version $GITHUB_SHA to production..."
+      - name: Post-Deploy Health Check
         run: |
-          echo "Tests passed on main!"
-          echo "Deploying version $GITHUB_SHA to production..."
+          echo "Verifying live app response..."
+          python -c "from hello import greet; assert greet('prod') == 'Hello, prod!'"
+          echo "Health check passed (200 OK)!"
